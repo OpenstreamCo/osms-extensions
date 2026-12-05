@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "id": "veyra",
+  "name": "Veyra (capture card)",
+  "description": "Adds Veyra to Moonlight's app list and brings the capture card's audio into the session where Veyra is open, so a console played through Veyra streams with its sound.",
+  "author": "OpenstreamCo",
+  "homepage": "https://github.com/OpenstreamCo/osms-extensions/tree/main/extensions/veyra",
+  "license": "MIT",
+  "notice": "Not part of Veyra. Needs Veyra (github.com/Likely7/Veyra-NRVideo) installed for each session's Windows user. Installs the OsmsVeyraAudio Windows service (SYSTEM), built on install with the C# compiler that comes with Windows: it captures the card's audio input and hands it to sessions where Veyra is open; any signed-in user of this PC can listen to that audio. Only one session at a time can use the card.",
+  "icon": "icon.svg",
+  "categories": ["games", "audio", "streaming"],
+
+  "component": {
+    "install": "install.ps1",
+    "uninstall": "uninstall.ps1",
+    "detect": "detect.ps1",
+    "timeoutSec": 120
+  },
+
+  "hooks": {
+    "sessionStart": "hooks/session-start.ps1",
+    "sessionStop": "hooks/session-stop.ps1",
+    "seatStart": "hooks/session-start.ps1",
+    "seatStop": "hooks/session-stop.ps1",
+    "runAs": "user",
+    "timeoutSec": 15
+  },
+
+  "apps": [
+    {
+      "name": "Veyra",
+      "cmd": "\"{ext}\\..\\bin\\osms-veyra.exe\" launch",
+      "workingDir": "{ext}\\..\\bin",
+      "imagePath": "{ext}\\cover.png"
+    }
+  ]
+}
