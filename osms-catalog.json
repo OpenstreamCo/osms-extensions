@@ -24,6 +24,17 @@
       "categories": ["games"]
     },
     {
+      "repo": "OpenstreamCo/osms-extensions",
+      "path": "extensions/veyra",
+      "id": "veyra",
+      "name": "Veyra (capture card)",
+      "description": "Adds Veyra to Moonlight's app list and brings the capture card's audio into the session where Veyra is open, so a console played through Veyra streams with its sound.",
+      "notice": "Needs Veyra installed for each session's user. Installs a Windows service that captures the card's audio input.",
+      "tags": ["veyra", "capture-card", "console", "audio"],
+      "icon": "extensions/veyra/icon.svg",
+      "categories": ["games", "audio", "streaming"]
+    },
+    {
       "repo": "mlopezsegura/RDPAutoPatch",
       "id": "rdpautopatch",
       "name": "RDPAutoPatch (multi-RDP)",
