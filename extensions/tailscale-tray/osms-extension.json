@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "id": "tailscale-tray",
+  "name": "Tailscale only for the main user",
+  "description": "Stops the Tailscale tray app from opening inside sessions and seats, where it interferes with the main user's Tailscale. Uninstalling it puts everything back.",
+  "author": "OpenstreamCo",
+  "homepage": "https://github.com/OpenstreamCo/osms-extensions/tree/main/extensions/tailscale-tray",
+  "license": "MIT",
+  "notice": "Not part of Tailscale. Needs Tailscale already installed. Install it while signed in at the PC with your main account: that user keeps the Tailscale tray app, and it stops opening for every other Windows user of this PC. It changes Tailscale's autostart entries (with a backup) and closes the tray app in other users' sessions; the Tailscale service is not touched. If \"Run unattended\" is off, turn it on from your main account so the connection doesn't depend on a session.",
+  "icon": "icon.svg",
+  "categories": ["network"],
+  "component": {
+    "install": "install.ps1",
+    "uninstall": "uninstall.ps1",
+    "detect": "detect.ps1",
+    "timeoutSec": 60
+  },
+  "hooks": {
+    "sessionStart": "hooks/start.ps1",
+    "seatStart": "hooks/start.ps1",
+    "runAs": "system",
+    "timeoutSec": 40
+  }
+}

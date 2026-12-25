@@ -35,6 +35,17 @@
       "categories": ["games", "audio", "streaming"]
     },
     {
+      "repo": "OpenstreamCo/osms-extensions",
+      "path": "extensions/tailscale-tray",
+      "id": "tailscale-tray",
+      "name": "Tailscale only for the main user",
+      "description": "Stops the Tailscale tray app from opening inside sessions and seats, where it interferes with the main user's Tailscale. Uninstalling it puts everything back.",
+      "notice": "Needs Tailscale already installed. Changes Tailscale's autostart entries, with a backup.",
+      "tags": ["tailscale", "vpn", "hooks"],
+      "icon": "extensions/tailscale-tray/icon.svg",
+      "categories": ["network"]
+    },
+    {
       "repo": "mlopezsegura/RDPAutoPatch",
       "id": "rdpautopatch",
       "name": "RDPAutoPatch (multi-RDP)",
